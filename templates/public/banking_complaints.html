@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Banking Complaints{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1><i class="bi bi-credit-card-2-front"></i> Banking & Financial Grievance Resolution</h1>
+  <p class="lead">Failed transactions, unauthorised debits, incorrect charges — we engage the bank + escalate to RBI Banking Ombudsman when required.</p>
+  <h4>Common complaints</h4>
+  <div class="row g-3 mt-2">
+    <div class="col-md-6"><ul><li>Failed UPI / IMPS / NEFT / RTGS refunds</li><li>Unauthorised debits</li><li>Incorrect bank charges / penalties</li><li>Wrongful loan EMI deductions</li></ul></div>
+    <div class="col-md-6"><ul><li>Credit card billing disputes</li><li>Account closure disputes</li><li>Incorrect interest calculations</li><li>Loan foreclosure disputes</li></ul></div>
+  </div>
+  <h4>Escalation Path</h4>
+  <ol>
+    <li>Bank branch complaint (acknowledgement + 30-day wait)</li>
+    <li>Bank nodal officer escalation</li>
+    <li>RBI Complaint Management System (cms.rbi.org.in)</li>
+    <li>Banking Ombudsman (if not resolved within 30 days)</li>
+  </ol>
+  <a class="btn btn-primary" href="{% url 'accounts:login' %}">Submit Your Case</a>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}FAQs{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1>Frequently Asked Questions</h1>
+  {% for faq in faqs %}
+    <div class="card mt-3"><div class="card-body">
+      <h5>{{ faq.question }}</h5>
+      <p class="mb-0">{{ faq.answer }}</p>
+    </div></div>
+  {% empty %}
+    <p>FAQs coming soon.</p>
+  {% endfor %}
+</div>
+{% endblock %}

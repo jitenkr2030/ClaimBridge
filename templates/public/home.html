@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{% block title %}Don't Fight Your Claims Alone{% endblock %}
+{% block content %}
+
+<section class="cb-hero">
+  <div class="container text-center">
+    <div class="cb-badge cb-badge-primary mb-4">
+      <i class="bi bi-shield-check"></i> India-focused recovery platform
+    </div>
+    <h1>Don't fight your<br>claims alone.</h1>
+    <p class="lead">Professional assistance for employment disputes, frozen bank accounts, banking complaints, consumer disputes &amp; financial recovery.</p>
+    <p class="h5 text-muted mb-4">You explain the problem. We manage the process.</p>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <a class="btn btn-primary btn-lg" href="{% url 'submit-case' %}">
+        <i class="bi bi-send me-2"></i>Submit Your Case
+      </a>
+      <a class="btn btn-outline-secondary btn-lg" href="{% url 'how-it-works' %}">How It Works</a>
+    </div>
+
+    <div class="row g-3 mt-5 text-start">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              <strong>Professional case assessment</strong>
+            </div>
+            <p class="small text-muted mb-0">Dedicated case manager reviews your complaint + documents.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi bi-file-earmark-text-fill text-primary me-2"></i>
+              <strong>Documentation &amp; complaints</strong>
+            </div>
+            <p class="small text-muted mb-0">We prepare demand notices, representations &amp; complaints.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi bi-bank2 text-info me-2"></i>
+              <strong>Institutional follow-ups</strong>
+            </div>
+            <p class="small text-muted mb-0">We engage banks, employers &amp; government authorities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cb-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="cb-badge cb-badge-info mb-3">10 Service Divisions</div>
+      <h2 class="cb-section-title">One platform, every claim type</h2>
+      <p class="cb-section-subtitle">From unpaid salary to cyber-fraud recovery — we handle it all.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'services:labour' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon"><i class="bi bi-person-badge-fill"></i></div>
+            <h5 class="card-title">Labour Recovery</h5>
+            <p class="card-text small">Unpaid salary, wrongful termination, gratuity, PF/ESI disputes.</p>
+            <div class="d-flex align-items-center text-primary small fw-600">
+              Explore <i class="bi bi-arrow-right ms-1"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'services:bank-lien' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon accent"><i class="bi bi-bank2"></i></div>
+            <h5 class="card-title">Bank Lien / Freeze</h5>
+            <p class="card-text small">Cybercrime-related lien, partial release, full freeze, MHA SOP grievance.</p>
+            <div class="d-flex align-items-center text-primary small fw-600">
+              Explore <i class="bi bi-arrow-right ms-1"></i>
+            </div>
+            <div class="cb-badge cb-badge-warning mt-2">Flagship</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'banking-complaints' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon info"><i class="bi bi-credit-card-2-front-fill"></i></div>
+            <h5 class="card-title">Banking Disputes</h5>
+            <p class="card-text small">Failed UPI/NEFT/RTGS, unauthorised debits, Banking Ombudsman.</p>
+            <div class="d-flex align-items-center text-primary small fw-600">
+              Explore <i class="bi bi-arrow-right ms-1"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'consumer-claims-page' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon warning"><i class="bi bi-bag-check-fill"></i></div>
+            <h5 class="card-title">Consumer Recovery</h5>
+            <p class="card-text small">E-commerce refunds, defective products, Consumer Commission.</p>
+            <div class="d-flex align-items-center text-primary small fw-600">
+              Explore <i class="bi bi-arrow-right ms-1"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'insurance-claims-page' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon success"><i class="bi bi-shield-check"></i></div>
+            <h5 class="card-title">Insurance Claims</h5>
+            <p class="card-text small">Health, motor, life insurance disputes, IRDAI escalation.</p>
+            <div class="d-flex align-items-center text-primary small fw-600">
+              Explore <i class="bi bi-arrow-right ms-1"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'services:services' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon danger"><i class="bi bi-three-dots"></i></div>
+            <h5 class="card-title">+ 5 More Divisions</h5>
+            <p class="card-text small">Loan disputes, pension, property, cyber fraud, other grievances.</p>
+            <div class="d-flex align-items-center text-primary small fw-600">
+              View all <i class="bi bi-arrow-right ms-1"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cb-section bg-soft">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="cb-badge cb-badge-success mb-3">How It Works</div>
+      <h2 class="cb-section-title">A clear path from complaint to recovery</h2>
+      <p class="cb-section-subtitle">Four simple steps. Total transparency.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="cb-step">
+          <div class="cb-step-icon"><i class="bi bi-phone"></i></div>
+          <h5>1. Submit</h5>
+          <p>Explain your problem via app, web, or voice. Multi-language supported.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="cb-step">
+          <div class="cb-step-icon"><i class="bi bi-clipboard-check"></i></div>
+          <h5>2. Investigate</h5>
+          <p>Dedicated case manager reviews documents and verifies facts.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="cb-step">
+          <div class="cb-step-icon"><i class="bi bi-bank"></i></div>
+          <h5>3. Engage</h5>
+          <p>We file representations with banks, employers, authorities — you approve.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="cb-step">
+          <div class="cb-step-icon"><i class="bi bi-check-circle"></i></div>
+          <h5>4. Recover</h5>
+          <p>Track recovery + verify evidence before closure. Transparent fees.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cb-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="cb-badge cb-badge-primary mb-3">Compliance first</div>
+        <h2 class="cb-section-title">Built on legal &amp; ethical foundations</h2>
+        <p class="text-muted mb-4">ClaimBridge is engineered around Indian regulatory frameworks — DPDP Act, Bar Council rules, MHA SOPs — so your case is handled the right way.</p>
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="d-flex">
+              <div class="cb-feature-icon success me-3"><i class="bi bi-shield-lock"></i></div>
+              <div>
+                <h6 class="mb-1">DPDP Act 2023 compliant</h6>
+                <p class="small text-muted mb-0">Consent tracking, data subject requests, breach reporting workflows.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="d-flex">
+              <div class="cb-feature-icon info me-3"><i class="bi bi-award"></i></div>
+              <div>
+                <h6 class="mb-1">Bar Council Rule 20 compliant</h6>
+                <p class="small text-muted mb-0">Advocate fees billed separately from service fees. No contingency.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="d-flex">
+              <div class="cb-feature-icon warning me-3"><i class="bi bi-bank2"></i></div>
+              <div>
+                <h6 class="mb-1">MHA SOP-aligned (2 Jan 2026)</h6>
+                <p class="small text-muted mb-0">Specialised bank lien workflow identifying the actual issuing authority.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card bg-gradient-primary" style="border:0;">
+          <div class="card-body p-4 p-lg-5">
+            <h3 class="text-white mb-3">No false promises.</h3>
+            <p class="text-white opacity-75 mb-4">We commit to professional case-handling standards. We do not guarantee recovery — outcomes depend on external authorities, courts, and counter-parties.</p>
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="text-white">
+                  <div class="h3 fw-800 mb-0">10</div>
+                  <div class="small opacity-75">Service divisions</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="text-white">
+                  <div class="h3 fw-800 mb-0">9</div>
+                  <div class="small opacity-75">Govt integrations</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="text-white">
+                  <div class="h3 fw-800 mb-0">OTP</div>
+                  <div class="small opacity-75">Auth + MFA</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="text-white">
+                  <div class="h3 fw-800 mb-0">AES</div>
+                  <div class="small opacity-75">Encrypted PII at rest</div>
+                </div>
+              </div>
+            </div>
+            <a href="{% url 'submit-case' %}" class="btn btn-light mt-4">Get Started <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cb-section bg-soft">
+  <div class="container text-center">
+    <h2 class="cb-section-title">Ready to take the first step?</h2>
+    <p class="cb-section-subtitle">Tell us what happened. We'll respond within 1 business day.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'submit-case' %}">
+      <i class="bi bi-send me-2"></i>Submit Your Case
+    </a>
+  </div>
+</section>
+
+{% endblock %}

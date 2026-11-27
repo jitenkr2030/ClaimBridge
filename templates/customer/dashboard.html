@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="cb-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <h2 class="mb-1">Welcome back<span id="user-name"></span></h2>
+        <p class="text-muted mb-0">Here's the latest on your cases.</p>
+      </div>
+      <a class="btn btn-primary" href="/portal/cases/new/">
+        <i class="bi bi-plus-lg me-1"></i>Submit New Case
+      </a>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card cb-stat-card">
+          <div class="card-body">
+            <div class="cb-stat-value" id="stat-total">—</div>
+            <div class="cb-stat-label">Total Cases</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card cb-stat-card warn">
+          <div class="card-body">
+            <div class="cb-stat-value" id="stat-open">—</div>
+            <div class="cb-stat-label">In Progress</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card cb-stat-card success">
+          <div class="card-body">
+            <div class="cb-stat-value" id="stat-resolved">—</div>
+            <div class="cb-stat-label">Resolved</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card cb-stat-card primary">
+          <div class="card-body">
+            <div class="cb-stat-value" id="stat-recovered">—</div>
+            <div class="cb-stat-label">Recovered (₹)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cases table -->
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2 text-primary"></i>My Cases</h5>
+        <input class="form-control form-control-sm" style="max-width:240px" placeholder="Search cases..." id="search" disabled>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Case ID</th>
+              <th>Service</th>
+              <th>Status</th>
+              <th>Claimed</th>
+              <th>Recovered</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="cases-body">
+            <tr><td colspan="6" class="text-center py-5 text-muted">
+              <span class="spinner-border spinner-border-sm me-2"></span>Loading your cases...
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="row g-3 mt-4">
+      <div class="col-md-3">
+        <a href="/portal/documents/" class="card cb-feature-card text-decoration-none">
+          <div class="card-body text-center">
+            <div class="cb-feature-icon mx-auto"><i class="bi bi-folder-fill"></i></div>
+            <h6 class="mb-0">Documents</h6>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="/portal/payments/" class="card cb-feature-card text-decoration-none">
+          <div class="card-body text-center">
+            <div class="cb-feature-icon success mx-auto"><i class="bi bi-currency-rupee"></i></div>
+            <h6 class="mb-0">Payments</h6>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="/portal/chat/" class="card cb-feature-card text-decoration-none">
+          <div class="card-body text-center">
+            <div class="cb-feature-icon info mx-auto"><i class="bi bi-chat-dots-fill"></i></div>
+            <h6 class="mb-0">Chat with Team</h6>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="/portal/profile/" class="card cb-feature-card text-decoration-none">
+          <div class="card-body text-center">
+            <div class="cb-feature-icon warning mx-auto"><i class="bi bi-person-circle"></i></div>
+            <h6 class="mb-0">My Profile</h6>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '/api';
+const token = localStorage.getItem('cb_access');
+const headers = {'Authorization': 'Bearer ' + token, 'Content-Type':'application/json'};
+
+// Get user name
+fetch('/api/auth/me', {headers})
+  .then(r => r.json())
+  .then(d => {
+    if (d.first_name) {
+      document.getElementById('user-name').textContent = ', ' + d.first_name;
+    }
+  })
+  .catch(() => {});
+
+async function loadStats() {
+  const r = await fetch(`${API}/cases/stats`, {headers});
+  if (r.status === 401) { window.location.href = '/accounts/login/'; return; }
+  const d = await r.json();
+  document.getElementById('stat-total').textContent = d.total || 0;
+  document.getElementById('stat-open').textContent = d.open || 0;
+  document.getElementById('stat-resolved').textContent = d.resolved || 0;
+  document.getElementById('stat-recovered').textContent = '₹' + Number(d.total_recovered || 0).toLocaleString('en-IN');
+}
+
+async function loadCases() {
+  const r = await fetch(`${API}/cases/?page_size=50`, {headers});
+  const d = await r.json();
+  const body = document.getElementById('cases-body');
+  if (!d.results || d.results.length === 0) {
+    body.innerHTML = `
+      <tr><td colspan="6">
+        <div class="cb-empty-state">
+          <div class="cb-empty-state-icon"><i class="bi bi-inbox"></i></div>
+          <h6>No cases yet</h6>
+          <p class="small mb-3">Submit your first case and our team will start working on it.</p>
+          <a class="btn btn-primary btn-sm" href="/portal/cases/new/"><i class="bi bi-plus-lg me-1"></i>Submit Your First Case</a>
+        </div>
+      </td></tr>`;
+    return;
+  }
+  const statusBadge = (status) => {
+    const map = {
+      'new_enquiry': 'cb-badge-info',
+      'customer_verification': 'cb-badge-info',
+      'case_investigation': 'cb-badge-info',
+      'eligibility_assessment': 'cb-badge-info',
+      'service_agreement': 'cb-badge-warning',
+      'documents_collected': 'cb-badge-warning',
+      'case_preparation': 'cb-badge-warning',
+      'complaint_submitted': 'cb-badge-primary',
+      'authority_response_pending': 'cb-badge-primary',
+      'follow_up': 'cb-badge-warning',
+      'settled': 'cb-badge-success',
+      'recovered': 'cb-badge-success',
+      'rejected': 'cb-badge-danger',
+      'withdrawn': 'cb-badge-danger',
+      'closed': 'cb-badge-success',
+    };
+    const cls = map[status] || 'cb-badge-info';
+    return `<span class="cb-badge ${cls}">${status.replace(/_/g, ' ')}</span>`;
+  };
+  body.innerHTML = d.results.map(c => `
+    <tr style="cursor:pointer" onclick="window.location.href='/portal/cases/${c.id}/'">
+      <td><span class="font-mono small">${c.case_id}</span></td>
+      <td>${c.service_category_name || '—'}</td>
+      <td>${statusBadge(c.status)}</td>
+      <td><strong>₹${Number(c.claimed_amount).toLocaleString('en-IN')}</strong></td>
+      <td><strong class="text-success">₹${Number(c.recovered_amount).toLocaleString('en-IN')}</strong></td>
+      <td class="text-muted small">${new Date(c.updated_at).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})}</td>
+    </tr>`).join('');
+}
+
+loadStats();
+loadCases();
+</script>
+{% endblock %}

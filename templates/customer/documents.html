@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+
+<div class="cb-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="mb-1">Documents</h2>
+        <p class="text-muted mb-0">Upload and manage your case documents securely.</p>
+      </div>
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#upload">
+        <i class="bi bi-upload me-1"></i>Upload Document
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-0">
+        <table class="table table-hover" id="docs">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Type</th>
+              <th>Case</th>
+              <th>Status</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="5" class="text-center py-4 text-muted">
+              <span class="spinner-border spinner-border-sm me-2"></span>Loading...
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="upload" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header border-0">
+        <h5 class="modal-title"><i class="bi bi-upload me-2 text-primary"></i>Upload Document</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="upload-form">
+          <div class="mb-3">
+            <label class="form-label">Document Type</label>
+            <select class="form-select" name="document_type">
+              <option value="kyc_pan">KYC — PAN</option>
+              <option value="kyc_aadhaar">KYC — Aadhaar</option>
+              <option value="kyc_addr_proof">KYC — Address Proof</option>
+              <option value="bank_statement">Bank Statement</option>
+              <option value="salary_slip">Salary Slip</option>
+              <option value="appointment_letter">Appointment Letter</option>
+              <option value="termination_letter">Termination Letter</option>
+              <option value="invoice">Invoice / Bill</option>
+              <option value="police_complaint">Police Complaint / FIR</option>
+              <option value="legal_notice">Legal Notice</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" name="title" required placeholder="Brief title">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">File (PDF / Image)</label>
+            <input class="form-control" type="file" name="file" required>
+          </div>
+          <div class="form-text"><i class="bi bi-shield-lock text-success me-1"></i>Files are stored with AES-256 encryption at rest.</div>
+        </form>
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="uploadDoc()"><i class="bi bi-cloud-arrow-up me-1"></i>Upload</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const token = localStorage.getItem('cb_access');
+const statusBadge = (s) => {
+  const map = {pending: 'cb-badge-warning', verified: 'cb-badge-success', rejected: 'cb-badge-danger', needs_resubmission: 'cb-badge-warning', expired: 'cb-badge-danger'};
+  return `<span class="cb-badge ${map[s] || 'cb-badge-info'}">${s}</span>`;
+};
+
+fetch('/api/documents/', {headers: {'Authorization': 'Bearer ' + token}})
+  .then(r => r.json())
+  .then(d => {
+    const body = document.querySelector('#docs tbody');
+    const docs = d.results || d || [];
+    if (docs.length === 0) {
+      body.innerHTML = `
+        <tr><td colspan="5">
+          <div class="cb-empty-state">
+            <div class="cb-empty-state-icon"><i class="bi bi-folder"></i></div>
+            <h6>No documents uploaded yet</h6>
+            <p class="small">Upload KYC, bank statements, salary slips, or any case-related documents.</p>
+          </div>
+        </td></tr>`;
+      return;
+    }
+    body.innerHTML = docs.map(doc => `
+      <tr>
+        <td><strong>${doc.title}</strong></td>
+        <td><span class="cb-badge cb-badge-info">${doc.document_type.replace(/_/g, ' ')}</span></td>
+        <td><span class="font-mono small">${doc.case_id || '—'}</span></td>
+        <td>${statusBadge(doc.verification_status)}</td>
+        <td class="text-muted small">${new Date(doc.created_at).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})}</td>
+      </tr>`).join('');
+  });
+
+async function uploadDoc() {
+  const form = document.getElementById('upload-form');
+  const fd = new FormData(form);
+  try {
+    const r = await fetch('/api/documents/', {
+      method: 'POST',
+      headers: {'Authorization': 'Bearer ' + token},
+      body: fd
+    });
+    if (r.ok) {
+      window.location.reload();
+    } else {
+      const d = await r.json();
+      alert('Upload failed: ' + JSON.stringify(d));
+    }
+  } catch (e) { alert('Upload failed: ' + e.message); }
+}
+</script>
+{% endblock %}

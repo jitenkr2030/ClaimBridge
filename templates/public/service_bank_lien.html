@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Bank Lien Resolution{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1><i class="bi bi-bank2"></i> Bank Lien & Account Freeze Resolution</h1>
+  <p class="lead">Flagship service. Per MHA SOP (2 January 2026), we identify the actual issuing authority and pursue release of funds where legally justified.</p>
+  <div class="alert alert-info">
+    <strong>Important:</strong> The Ministry of Home Affairs' notice clarifies that I4C itself does not freeze bank accounts. Restrictions are imposed by the investigating law-enforcement agency or bank under applicable authority. ClaimBridge identifies the actual issuing authority rather than treating I4C as the investigating agency.
+  </div>
+  <h4>Different Restriction Types We Handle</h4>
+  <ul>
+    <li><strong>Lien:</strong> Specific amount held (e.g. ₹15,000 lien on ₹80,000 account — ₹65,000 usable).</li>
+    <li><strong>Partial lien:</strong> Only some transactions blocked.</li>
+    <li><strong>Debit hold:</strong> Certain debit transactions blocked.</li>
+    <li><strong>Full debit freeze:</strong> No debits allowed at all.</li>
+  </ul>
+  <h4>Our Process</h4>
+  <ol>
+    <li>Investigation: identify actual issuing authority (state cyber cell, district police, bank fraud dept, court, etc.)</li>
+    <li>Bank nodal officer engagement + grievance filing</li>
+    <li>NCRP / CFCFRMS grievance process assistance</li>
+    <li>Transaction source verification + innocent transaction explanation</li>
+    <li>Bank representation + police representation</li>
+    <li>Court application under CrPC 451/457 via advocate (if needed)</li>
+    <li>Lien release tracking + partial/full restoration</li>
+    <li>Closure documentation</li>
+  </ol>
+  <a class="btn btn-primary" href="{% url 'accounts:login' %}">Submit Your Case</a>
+</div>
+{% endblock %}

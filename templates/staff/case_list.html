@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Cases{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <h2>Case List</h2>
+  <div class="card"><div class="card-body p-0"><table class="table mb-0" id="cases"><thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Status</th><th>Priority</th><th>Manager</th><th>Claimed</th><th>Recovered</th><th>Updated</th></tr></thead><tbody><tr><td colspan="9" class="text-center">Loading…</td></tr></tbody></table></div></div>
+</div>
+<script>
+const token = localStorage.getItem('cb_access');
+fetch('/api/cases/?page_size=100', {headers: {'Authorization': 'Bearer ' + token}})
+  .then(r => r.json()).then(d => {
+    const body = document.querySelector('#cases tbody');
+    body.innerHTML = '';
+    (d.results || d || []).forEach(c => {
+      body.innerHTML += `<tr><td><a href="/cms/cases/${c.id}/">${c.case_id}</a></td><td>${c.customer_name}</td><td>${c.service_category_name}</td><td><span class="badge bg-secondary">${c.status}</span></td><td>${c.priority}</td><td>${c.assigned_case_manager_name || '—'}</td><td>₹${Number(c.claimed_amount).toLocaleString('en-IN')}</td><td>₹${Number(c.recovered_amount).toLocaleString('en-IN')}</td><td>${new Date(c.updated_at).toLocaleDateString()}</td></tr>`;
+    });
+  });
+</script>
+{% endblock %}

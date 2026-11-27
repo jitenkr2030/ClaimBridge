@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Our Professionals{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1>Our Verified Professional Network</h1>
+  <p class="lead">ClaimBridge works with a curated network of verified advocates, chartered accountants, labour consultants, and consumer assistance professionals.</p>
+  <div class="alert alert-info">
+    <strong>Compliance note:</strong> All advocates in our network are verified against Bar Council enrolment records. Advocate professional fees are billed separately from ClaimBridge service fees per Bar Council of India Rule 20.
+  </div>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><i class="bi bi-person-badge fs-1 text-primary"></i><h5 class="mt-2">Advocates</h5><p class="small">Verified against Bar Council enrolment. Specialisations: civil, criminal, consumer, banking, labour, cybercrime, property.</p></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><i class="bi bi-calculator fs-1 text-primary"></i><h5 class="mt-2">Chartered Accountants</h5><p class="small">For financial documentation, tax-related evidence, and reconciliation statements.</p></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><i class="bi bi-people fs-1 text-primary"></i><h5 class="mt-2">Labour Consultants</h5><p class="small">Within their permitted scope — supporting PF, ESI, gratuity, wage claims.</p></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><i class="bi bi-bank fs-1 text-primary"></i><h5 class="mt-2">Banking Specialists</h5><p class="small">Banking grievance specialists with deep knowledge of RBI framework.</p></div></div></div>
+  </div>
+  <div class="text-center mt-5">
+    <h4>Are you a verified professional?</h4>
+    <p>Join our network. We onboard advocates, CAs, and labour consultants after document verification.</p>
+    <a class="btn btn-outline-primary" href="{% url 'support:contact' %}">Apply to Join Network</a>
+  </div>
+</div>
+{% endblock %}

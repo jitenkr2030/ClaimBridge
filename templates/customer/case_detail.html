@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block title %}Case Detail{% endblock %}
+{% block content %}
+
+<div class="cb-section">
+  <div class="container" id="case-detail">
+    <div class="text-center py-5 text-muted">
+      <span class="spinner-border spinner-border-sm me-2"></span>Loading case...
+    </div>
+  </div>
+</div>
+
+<script>
+const id = window.location.pathname.split('/')[3];
+const token = localStorage.getItem('cb_access');
+const headers = {'Authorization': 'Bearer ' + token};
+
+const statusBadge = (status) => {
+  const map = {
+    'new_enquiry': ['cb-badge-info', 'New Enquiry'],
+    'customer_verification': ['cb-badge-info', 'Verification'],
+    'case_investigation': ['cb-badge-info', 'Investigation'],
+    'eligibility_assessment': ['cb-badge-info', 'Assessment'],
+    'service_agreement': ['cb-badge-warning', 'Agreement'],
+    'documents_collected': ['cb-badge-warning', 'Documents'],
+    'case_preparation': ['cb-badge-warning', 'Preparation'],
+    'complaint_submitted': ['cb-badge-primary', 'Submitted'],
+    'authority_response_pending': ['cb-badge-primary', 'Awaiting Response'],
+    'follow_up': ['cb-badge-warning', 'Follow-up'],
+    'settled': ['cb-badge-success', 'Settled'],
+    'recovered': ['cb-badge-success', 'Recovered'],
+    'rejected': ['cb-badge-danger', 'Rejected'],
+    'withdrawn': ['cb-badge-danger', 'Withdrawn'],
+    'closed': ['cb-badge-success', 'Closed'],
+  };
+  const [cls, label] = map[status] || ['cb-badge-info', status];
+  return `<span class="cb-badge ${cls}">${label}</span>`;
+};
+
+fetch(`/api/cases/${id}/`, {headers}).then(r => r.json()).then(c => {
+  document.getElementById('case-detail').innerHTML = `
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+      <div>
+        <a href="/portal/" class="text-muted small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Dashboard</a>
+        <div class="font-mono small text-muted mt-2">${c.case_id}</div>
+        <h2 class="mt-1 mb-1">${c.title}</h2>
+        <div class="text-muted">${c.service_category_name}</div>
+      </div>
+      <div class="text-end">
+        ${statusBadge(c.status)}
+        <div class="text-muted small mt-2">Priority: <strong>${c.priority}</strong></div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="card mb-3">
+          <div class="card-header"><strong>Description</strong></div>
+          <div class="card-body">
+            <p class="mb-0">${c.description}</p>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header"><strong>Case Timeline</strong></div>
+          <div class="card-body p-0">
+            <div class="list-group list-group-flush" id="timeline">
+              <div class="list-group-item text-center text-muted py-4">
+                <span class="spinner-border spinner-border-sm me-2"></span>Loading timeline...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card mb-3">
+          <div class="card-header"><strong>Financials</strong></div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Claimed</span>
+              <strong>₹${Number(c.claimed_amount).toLocaleString('en-IN')}</strong>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Recovered</span>
+              <strong class="text-success">₹${Number(c.recovered_amount).toLocaleString('en-IN')}</strong>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span class="text-muted">Outstanding</span>
+              <strong class="text-danger">₹${Number(c.outstanding_amount).toLocaleString('en-IN')}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header"><strong>Case Manager</strong></div>
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="cb-feature-icon me-3" style="width:40px;height:40px;font-size:1rem;margin:0;">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <div>
+                <div class="fw-600">${c.assigned_case_manager_name || 'To be assigned'}</div>
+                <div class="small text-muted">Branch: ${c.branch_name || '—'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header"><strong>Dates</strong></div>
+          <div class="card-body small">
+            <div class="d-flex justify-content-between py-1">
+              <span class="text-muted">Enquiry</span>
+              <span>${c.enquiry_date ? new Date(c.enquiry_date).toLocaleDateString('en-IN') : '—'}</span>
+            </div>
+            <div class="d-flex justify-content-between py-1">
+              <span class="text-muted">Registered</span>
+              <span>${c.registered_at ? new Date(c.registered_at).toLocaleDateString('en-IN') : '—'}</span>
+            </div>
+            <div class="d-flex justify-content-between py-1">
+              <span class="text-muted">Submitted</span>
+              <span>${c.submitted_at ? new Date(c.submitted_at).toLocaleDateString('en-IN') : '—'}</span>
+            </div>
+            <div class="d-flex justify-content-between py-1">
+              <span class="text-muted">Resolved</span>
+              <span>${c.resolved_at ? new Date(c.resolved_at).toLocaleDateString('en-IN') : '—'}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Load timeline
+  fetch(`/api/cases/${id}/timeline/`, {headers})
+    .then(r => r.json())
+    .then(timeline => {
+      const tl = document.getElementById('timeline');
+      if (!timeline || timeline.length === 0) {
+        tl.innerHTML = '<div class="list-group-item text-muted text-center py-4">No activity recorded yet.</div>';
+        return;
+      }
+      tl.innerHTML = timeline.map(a => `
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fw-600">${a.action.replace(/_/g, ' ')}</div>
+              <div class="small text-muted">${a.description}</div>
+            </div>
+            <div class="text-end">
+              <div class="small text-muted">${new Date(a.created_at).toLocaleDateString('en-IN', {day:'2-digit',month:'short'})}</div>
+              <div class="small text-muted">${a.actor_name}</div>
+            </div>
+          </div>
+        </div>`).join('');
+    });
+});
+</script>
+{% endblock %}

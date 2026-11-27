@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Pricing{% endblock %}
+{% block content %}
+
+<section class="cb-hero" style="padding:3rem 0">
+  <div class="container text-center">
+    <div class="cb-badge cb-badge-success mb-3">Transparent Pricing</div>
+    <h1>Pay for the work we do</h1>
+    <p class="lead">You don't pay a percentage of recovery. Some cases take months of investigation or may not be legally recoverable — we don't tie our entire fee to your outcome.</p>
+  </div>
+</section>
+
+<section class="cb-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body text-center p-4">
+            <div class="cb-feature-icon mx-auto mb-3"><i class="bi bi-cash-stack"></i></div>
+            <h5>Fixed Service Fee</h5>
+            <div class="display-5 fw-800 text-primary mb-2">₹800–₹3,000</div>
+            <p class="text-muted small">Per case intake + investigation + initial representation.</p>
+            <hr>
+            <ul class="list-unstyled small text-start">
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Case assessment</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Document verification</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Initial representation</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Communication handling</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-primary shadow-lg">
+          <div class="card-body text-center p-4">
+            <div class="cb-badge cb-badge-primary mb-3">Most Popular</div>
+            <div class="cb-feature-icon accent mx-auto mb-3"><i class="bi bi-flag-fill"></i></div>
+            <h5>Milestone-Based</h5>
+            <div class="display-5 fw-800 text-primary mb-2">Per Stage</div>
+            <p class="text-muted small">Additional fees at agreed milestones.</p>
+            <hr>
+            <ul class="list-unstyled small text-start">
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Complaint filed</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Hearing held</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Recovery initiated</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Case closed</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body text-center p-4">
+            <div class="cb-feature-icon warning mx-auto mb-3"><i class="bi bi-headset"></i></div>
+            <h5>Consultation</h5>
+            <div class="display-5 fw-800 text-primary mb-2">₹300–₹750</div>
+            <p class="text-muted small">Professional consultation charges.</p>
+            <hr>
+            <ul class="list-unstyled small text-start">
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>30-min consultation</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Case assessment</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Route recommendation</li>
+              <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>No obligation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning mt-5">
+      <i class="bi bi-info-circle me-2"></i><strong>Advocate fees are separate.</strong>
+      Per Bar Council of India Rule 20, advocates cannot charge contingency fees linked to litigation results. ClaimBridge service fees and advocate professional fees are billed on separate invoices.
+    </div>
+
+    <div class="alert alert-info mt-3">
+      <i class="bi bi-shield-check me-2"></i><strong>No false promises.</strong>
+      We do not guarantee recovery. We commit to professional case-handling standards.
+    </div>
+  </div>
+</section>
+
+<section class="cb-section bg-soft text-center">
+  <div class="container">
+    <h3 class="cb-section-title">Ready to begin?</h3>
+    <p class="cb-section-subtitle">Submit your case in under 2 minutes.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'submit-case' %}"><i class="bi bi-send me-2"></i>Submit Your Case</a>
+  </div>
+</section>
+
+{% endblock %}

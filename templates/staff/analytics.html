@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <h2>Analytics Dashboard</h2>
+  <div class="row g-3">
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2" id="custs">—</div><div class="small">Customers</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2" id="cases">—</div><div class="small">Total Cases</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2 text-success" id="rate">—</div><div class="small">Recovery Rate %</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2" id="rev">—</div><div class="small">Revenue (₹)</div></div></div></div>
+  </div>
+</div>
+<script>
+const token = localStorage.getItem('cb_access');
+fetch('/api/analytics/dashboard', {headers: {'Authorization': 'Bearer ' + token}})
+  .then(r => r.json()).then(d => {
+    document.getElementById('custs').textContent = d.total_customers || 0;
+    document.getElementById('cases').textContent = d.total_cases || 0;
+    document.getElementById('rate').textContent = d.recovery_rate || 0;
+    document.getElementById('rev').textContent = Number(d.service_revenue || 0).toLocaleString('en-IN');
+  });
+</script>
+{% endblock %}

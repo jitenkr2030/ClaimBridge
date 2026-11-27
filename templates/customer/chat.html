@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Communication Centre{% endblock %}
+{% block content %}
+
+<div class="cb-section">
+  <div class="container">
+    <div class="mb-4">
+      <h2 class="mb-1">Communication Centre</h2>
+      <p class="text-muted mb-0">Chat with your case manager. Two-way, real-time.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-5">
+        <div class="cb-empty-state">
+          <div class="cb-empty-state-icon" style="width:80px;height:80px;font-size:2rem;"><i class="bi bi-chat-dots"></i></div>
+          <h4>Chat with your case manager</h4>
+          <p class="small mb-4 max-width-500">Open any of your cases to start a conversation with the assigned case manager. Messages are sent in real-time.</p>
+          <a class="btn btn-primary" href="/portal/cases/"><i class="bi bi-folder me-1"></i>Open a Case</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.max-width-500 { max-width: 500px; margin: 0 auto; }
+</style>
+{% endblock %}

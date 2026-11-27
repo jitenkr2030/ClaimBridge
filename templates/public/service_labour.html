@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Labour Recovery{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1><i class="bi bi-person-badge"></i> Employment Claims & Labour Recovery</h1>
+  <p class="lead">Help employees recover legitimate employment-related dues without personally managing complicated complaint procedures.</p>
+  <h4>Services</h4>
+  <ul>
+    <li>Unpaid &amp; delayed salary recovery</li>
+    <li>Minimum wage, overtime claims</li>
+    <li>Full &amp; final settlement recovery</li>
+    <li>Notice period salary disputes</li>
+    <li>Illegal salary deduction disputes</li>
+    <li>Gratuity, bonus, leave encashment</li>
+    <li>Wrongful termination &amp; forced resignation</li>
+    <li>PF non-deposit, ESI grievance</li>
+    <li>Maternity benefit claims</li>
+    <li>Workplace harassment / safety</li>
+    <li>Labour Department complaint preparation</li>
+    <li>Conciliation &amp; hearing coordination</li>
+  </ul>
+  <h4>Authority Integration</h4>
+  <p>SAMADHAN 2.0, EPFO grievance, ESIC, State Labour Commissioner.</p>
+  <a class="btn btn-primary" href="{% url 'accounts:login' %}">Submit Your Case</a>
+</div>
+{% endblock %}

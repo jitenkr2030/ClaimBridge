@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Case Detail{% endblock %}
+{% block content %}
+<div class="container py-4" id="detail">Loading…</div>
+<div class="container pb-4">
+  <h5>Transition Status</h5>
+  <select class="form-select" id="status" style="max-width:300px"></select>
+  <button class="btn btn-primary mt-2" onclick="transition()">Update</button>
+  <div id="msg" class="mt-2"></div>
+</div>
+<script>
+const id = window.location.pathname.split('/')[3];
+const token = localStorage.getItem('cb_access');
+const headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'};
+const STATUSES = ['new_enquiry','customer_verification','case_investigation','eligibility_assessment','service_agreement','documents_collected','case_preparation','complaint_submitted','authority_response_pending','follow_up','settled','recovered','rejected','withdrawn','closed'];
+fetch(`/api/cases/${id}/`, {headers}).then(r => r.json()).then(c => {
+  document.getElementById('detail').innerHTML = `
+    <div class="d-flex justify-content-between">
+      <h2>${c.case_id} — ${c.title}</h2>
+      <span class="badge bg-secondary fs-6">${c.status}</span>
+    </div>
+    <p class="lead">${c.customer_name} • ${c.service_category_name}</p>
+    <p>${c.description}</p>
+    <table class="table table-sm">
+      <tr><th>Claimed</th><td>₹${c.claimed_amount}</td><th>Recovered</th><td>₹${c.recovered_amount}</td></tr>
+      <tr><th>Manager</th><td>${c.assigned_case_manager_name || '—'}</td><th>Branch</th><td>${c.branch_name || '—'}</td></tr>
+    </table>`;
+  const sel = document.getElementById('status');
+  STATUSES.forEach(s => sel.add(new Option(s, s)));
+  sel.value = c.status;
+});
+
+async function transition() {
+  const new_status = document.getElementById('status').value;
+  const r = await fetch(`/api/cases/${id}/transition`, {
+    method: 'POST', headers,
+    body: JSON.stringify({status: new_status, reason: 'CMS update'})
+  });
+  const d = await r.json();
+  document.getElementById('msg').innerHTML = r.ok
+    ? `<div class="alert alert-success">Status updated to ${d.status}</div>`
+    : `<div class="alert alert-danger">${d.detail}</div>`;
+}
+</script>
+{% endblock %}

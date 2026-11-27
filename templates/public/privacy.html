@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Privacy Policy{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1>Privacy Policy</h1>
+  <p>ClaimBridge is committed to protecting your personal data in compliance with the Digital Personal Data Protection Act, 2023 (DPDP Act).</p>
+  <h4>What We Collect</h4>
+  <ul>
+    <li>Identity: name, phone, email, address, KYC documents (PAN, Aadhaar last-4, photo)</li>
+    <li>Case-related: complaint details, supporting documents, communications with authorities</li>
+    <li>Financial: bank account numbers (encrypted), transaction records (case-specific only)</li>
+    <li>Device: IP address, user agent, app activity logs (for security + audit)</li>
+  </ul>
+  <h4>How We Use Your Data</h4>
+  <ul>
+    <li>To investigate and represent your case with the relevant authority</li>
+    <li>To communicate with you about case progress</li>
+    <li>To issue invoices and process payments</li>
+    <li>To comply with legal and regulatory obligations</li>
+  </ul>
+  <h4>Your Rights (DPDP Act)</h4>
+  <ul>
+    <li>Access: request a copy of your data</li>
+    <li>Correction: request fixes to inaccurate data</li>
+    <li>Deletion: request erasure (subject to legal retention requirements)</li>
+    <li>Withdraw consent: at any time</li>
+    <li>Grievance: contact dpo@claimbridge.in</li>
+  </ul>
+  <h4>Data Retention</h4>
+  <p>We retain case data for {{ request_tenant|default:"" }} ~7 years per applicable financial and legal requirements. After retention period, data is securely deleted.</p>
+  <h4>Data Breach Notification</h4>
+  <p>In the event of a personal data breach, we will notify the Data Protection Board and affected customers within 72 hours as required by DPDP Act.</p>
+</div>
+{% endblock %}

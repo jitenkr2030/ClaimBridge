@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+
+<div class="cb-section">
+  <div class="container">
+    <div class="mb-4">
+      <h2 class="mb-1">Payments</h2>
+      <p class="text-muted mb-0">Your payment history and invoices.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-0">
+        <table class="table table-hover" id="pay">
+          <thead>
+            <tr>
+              <th>Payment ID</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="5" class="text-center py-4 text-muted">
+              <span class="spinner-border spinner-border-sm me-2"></span>Loading...
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const token = localStorage.getItem('cb_access');
+const statusBadge = (s) => {
+  const map = {initiated: 'cb-badge-warning', pending: 'cb-badge-warning', success: 'cb-badge-success', failed: 'cb-badge-danger', refunded: 'cb-badge-info', cancelled: 'cb-badge-danger'};
+  return `<span class="cb-badge ${map[s] || 'cb-badge-info'}">${s}</span>`;
+};
+
+fetch('/api/payments/', {headers: {'Authorization': 'Bearer ' + token}})
+  .then(r => r.json())
+  .then(d => {
+    const body = document.querySelector('#pay tbody');
+    const pays = d.results || d || [];
+    if (pays.length === 0) {
+      body.innerHTML = `
+        <tr><td colspan="5">
+          <div class="cb-empty-state">
+            <div class="cb-empty-state-icon"><i class="bi bi-currency-rupee"></i></div>
+            <h6>No payments yet</h6>
+            <p class="small">When you submit a case and approve an invoice, payments will appear here.</p>
+          </div>
+        </td></tr>`;
+      return;
+    }
+    body.innerHTML = pays.map(p => `
+      <tr>
+        <td><span class="font-mono small">${p.payment_id}</span></td>
+        <td><strong>₹${Number(p.amount).toLocaleString('en-IN')}</strong></td>
+        <td><span class="text-muted">${p.payment_method || '—'}</span></td>
+        <td>${statusBadge(p.status)}</td>
+        <td class="text-muted small">${new Date(p.initiated_at).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})}</td>
+      </tr>`).join('');
+  });
+</script>
+{% endblock %}

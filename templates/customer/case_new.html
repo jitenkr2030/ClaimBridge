@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Submit New Case{% endblock %}
+{% block content %}
+
+<div class="cb-section">
+  <div class="container" style="max-width:840px">
+    <div class="mb-4">
+      <a href="/portal/" class="text-muted small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Dashboard</a>
+      <h2 class="mt-2">Submit a New Case</h2>
+      <p class="text-muted">Tell us about your problem. We'll review and respond within 1 business day.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <form id="case-form">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Service Category <span class="text-danger">*</span></label>
+              <select class="form-select form-select-lg" name="service_category" id="category" required>
+                <option value="">Select a division…</option>
+              </select>
+              <div class="form-text">Not sure? Pick the closest match — our team will reassign if needed.</div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Title <span class="text-danger">*</span></label>
+              <input class="form-control form-control-lg" name="title" placeholder="Brief summary of the issue" required>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Description <span class="text-danger">*</span></label>
+              <textarea class="form-control" name="description" rows="6" required
+                placeholder="Explain what happened, when, who is involved, and what you want recovered. Be as detailed as you can."></textarea>
+              <div class="form-text">Tip: include dates, amounts, names of institutions/people involved, and any reference numbers.</div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Claimed Amount (₹)</label>
+              <input class="form-control form-control-lg" type="number" name="claimed_amount" min="0" step="0.01" placeholder="0">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Institution / Counter-party</label>
+              <input class="form-control form-control-lg" name="institution" placeholder="Employer / bank / company">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Location / Jurisdiction</label>
+              <input class="form-control form-control-lg" name="institution_location" placeholder="City, State">
+            </div>
+
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="consent" required>
+                <label class="form-check-label small" for="consent">
+                  I authorise ClaimBridge to investigate and represent this case on my behalf, per the
+                  <a href="{% url 'terms' %}" target="_blank">Terms of Service</a>.
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+          <div class="d-flex gap-2">
+            <a href="/portal/" class="btn btn-outline-secondary">Cancel</a>
+            <button class="btn btn-primary" type="submit" id="submit-btn">
+              <i class="bi bi-send me-2"></i>Submit Case
+            </button>
+          </div>
+        </form>
+        <div id="msg" class="mt-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const token = localStorage.getItem('cb_access');
+const headers = {'Authorization': 'Bearer ' + token, 'Content-Type':'application/json'};
+
+fetch('/api/services/categories/', {headers})
+  .then(r => r.json())
+  .then(d => {
+    const sel = document.getElementById('category');
+    (d.results || d).forEach(c => {
+      const opt = new Option(c.name, c.id);
+      opt.textContent = `${String(c.division_number).padStart(2, '0')}. ${c.name}`;
+      sel.add(opt);
+    });
+  });
+
+document.getElementById('case-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const msg = document.getElementById('msg');
+  const f = e.target;
+  const data = Object.fromEntries(new FormData(f));
+  data.claimed_amount = parseFloat(data.claimed_amount) || 0;
+  data.priority = 'normal';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Submitting...';
+  msg.innerHTML = '';
+  try {
+    const r = await fetch('/api/cases/', {method: 'POST', headers, body: JSON.stringify(data)});
+    const d = await r.json();
+    if (r.ok) {
+      msg.innerHTML = '<div class="alert alert-success"><i class="bi bi-check-circle me-1"></i>Case submitted! Redirecting...</div>';
+      setTimeout(() => window.location.href = '/portal/cases/' + d.id + '/', 800);
+    } else {
+      msg.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>${JSON.stringify(d)}</div>`;
+    }
+  } catch (err) {
+    msg.innerHTML = `<div class="alert alert-danger">Network error: ${err.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="bi bi-send me-2"></i>Submit Case';
+  }
+});
+</script>
+{% endblock %}

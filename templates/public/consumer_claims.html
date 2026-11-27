@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Consumer Claims{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1><i class="bi bi-bag-check"></i> Consumer Complaint & Refund Recovery</h1>
+  <p class="lead">From e-commerce refunds to Consumer Commission cases — we pursue legitimate consumer claims professionally.</p>
+  <h4>Common complaints</h4>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card"><div class="card-body"><h6>E-commerce</h6><p class="small">Refunds, non-delivery, defective products, wrong items.</p></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h6>Services</h6><p class="small">Travel refunds, hotel bookings, airline refunds, online courses.</p></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h6>Telecom</h6><p class="small">Billing disputes, unauthorised subscriptions, service deficiency.</p></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h6>Warranty</h6><p class="small">Warranty claim disputes, replacement issues.</p></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h6>Unfair trade</h6><p class="small">Misleading ads, unfair trade practices, contract disputes.</p></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h6>Builder</h6><p class="small">Service deficiency, maintenance charge disputes.</p></div></div></div>
+  </div>
+  <h4 class="mt-4">Escalation Path</h4>
+  <ol>
+    <li>Seller/service-provider direct contact</li>
+    <li>National Consumer Helpline (consumerhelpline.gov.in)</li>
+    <li>Consumer Commission (District / State / National)</li>
+  </ol>
+  <a class="btn btn-primary" href="{% url 'accounts:login' %}">Submit Your Case</a>
+</div>
+{% endblock %}

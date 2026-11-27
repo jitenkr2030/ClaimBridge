@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Insurance Claims{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1><i class="bi bi-shield-check"></i> Insurance Claims & Recovery</h1>
+  <p class="lead">Health, motor, life, accidental — we help you pursue legitimate insurance claims through proper channels.</p>
+  <h4>Common complaints</h4>
+  <ul>
+    <li>Claim rejection review (was the rejection justified?)</li>
+    <li>Partial claim settlement disputes</li>
+    <li>Delayed insurance payments</li>
+    <li>Cashless claim disputes</li>
+    <li>Wrongful deductions from claim amount</li>
+    <li>Policy maturity benefit disputes</li>
+    <li>Death claim documentation assistance</li>
+    <li>Nominee claim assistance</li>
+  </ul>
+  <h4>Escalation Path</h4>
+  <ol>
+    <li>Insurer grievance redressal (insurer's internal complaint)</li>
+    <li>IRDAI Bima Bharosa (bimabharosa.irdai.gov.in) — IRDAI's grievance portal</li>
+    <li>Insurance Ombudsman (for claims up to ₹30 lakh)</li>
+  </ol>
+  <a class="btn btn-primary" href="{% url 'accounts:login' %}">Submit Your Case</a>
+</div>
+{% endblock %}

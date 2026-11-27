@@ -1,0 +1,188 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ClaimBridge{% endblock %} — ClaimBridge</title>
+  <meta name="description" content="{% block meta_desc %}Professional complaint handling, claims assistance & recovery services across India.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="{% static 'css/claimbridge.css' %}" rel="stylesheet">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  <nav class="navbar navbar-expand-lg cb-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">
+        <span class="cb-brand-logo">CB</span>
+        <span>ClaimBridge</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'services:services' %}">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'how-it-works' %}">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'pricing' %}">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'support:contact' %}">Contact</a></li>
+        </ul>
+        <ul class="navbar-nav align-items-center">
+          <!-- Logged-out state (default visible) -->
+          <li class="nav-item" id="auth-loggedout">
+            <a class="btn btn-primary" href="{% url 'accounts:login' %}">Login / Sign Up</a>
+          </li>
+          <!-- Logged-in customer (hidden by default) -->
+          <li class="nav-item d-none align-items-center" id="auth-customer">
+            <span class="navbar-text text-muted small me-2" id="auth-user-name"></span>
+            <a class="btn btn-outline-primary me-2" href="/portal/"><i class="bi bi-grid-1x2-fill me-1"></i>My Portal</a>
+            <a class="btn btn-light" href="#" id="logout-btn"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+          </li>
+          <!-- Logged-in staff (hidden by default) -->
+          <li class="nav-item d-none align-items-center" id="auth-staff">
+            <span class="navbar-text text-muted small me-2" id="auth-staff-name"></span>
+            <a class="btn btn-outline-primary me-2" href="/cms/"><i class="bi bi-speedometer2 me-1"></i>Staff CMS</a>
+            <a class="btn btn-light" href="#" id="logout-btn-staff"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  {% if messages %}
+    <div class="container mt-3">
+      {% for m in messages %}
+        <div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show">
+          {{ m }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="{% block main_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="cb-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="cb-footer-brand">ClaimBridge</div>
+          <p class="mb-2">Your Problem. Our Responsibility.</p>
+          <p class="small mb-0">Professional complaint handling, claims assistance &amp; recovery services across India.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Services</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="{% url 'services:labour' %}">Labour Recovery</a></li>
+            <li class="mb-2"><a href="{% url 'services:bank-lien' %}">Bank Lien Resolution</a></li>
+            <li class="mb-2"><a href="{% url 'banking-complaints' %}">Banking Disputes</a></li>
+            <li class="mb-2"><a href="{% url 'consumer-claims-page' %}">Consumer Claims</a></li>
+            <li class="mb-2"><a href="{% url 'services:services' %}">All Services</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Company</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="{% url 'about' %}">About Us</a></li>
+            <li class="mb-2"><a href="{% url 'how-it-works' %}">How It Works</a></li>
+            <li class="mb-2"><a href="{% url 'pricing' %}">Pricing</a></li>
+            <li class="mb-2"><a href="{% url 'our-professionals' %}">Our Professionals</a></li>
+            <li class="mb-2"><a href="{% url 'support:contact' %}">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Legal &amp; Support</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+            <li class="mb-2"><a href="{% url 'terms' %}">Terms of Service</a></li>
+            <li class="mb-2"><a href="{% url 'support:faqs' %}">FAQs</a></li>
+            <li class="mb-2"><a href="{% url 'knowledge-centre' %}">Knowledge Centre</a></li>
+          </ul>
+          <div class="mt-3 small">
+            <i class="bi bi-shield-check me-1"></i>DPDP Act 2023 compliant<br>
+            <i class="bi bi-award me-1"></i>Bar Council Rule 20 compliant
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <p class="mb-0 small">&copy; 2026 ClaimBridge. All rights reserved.</p>
+        <p class="mb-0 small">Made in India.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <script src="{% static 'js/claimbridge.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+  <script>
+  // JWT-based auth state UI toggle.
+  (function() {
+    function showAuthState(state, userName) {
+      const lo = document.getElementById('auth-loggedout');
+      const cu = document.getElementById('auth-customer');
+      const st = document.getElementById('auth-staff');
+      if (lo) lo.classList.toggle('d-none', state !== 'loggedout');
+      if (cu) cu.classList.toggle('d-none', state !== 'customer');
+      if (st) st.classList.toggle('d-none', state !== 'staff');
+      if (state === 'customer' && userName) {
+        const e = document.getElementById('auth-user-name');
+        if (e) e.textContent = 'Hi, ' + userName;
+      }
+      if (state === 'staff' && userName) {
+        const e = document.getElementById('auth-staff-name');
+        if (e) e.textContent = 'Hi, ' + userName;
+      }
+    }
+
+    function logout(e) {
+      if (e) e.preventDefault();
+      const refresh = localStorage.getItem('cb_refresh');
+      if (refresh) {
+        fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({refresh}),
+        }).catch(() => {});
+      }
+      localStorage.removeItem('cb_access');
+      localStorage.removeItem('cb_refresh');
+      window.location.href = '/';
+    }
+
+    const token = localStorage.getItem('cb_access');
+    if (token) {
+      fetch('/api/auth/me', {headers: {'Authorization': 'Bearer ' + token}})
+        .then(r => r.ok ? r.json() : null)
+        .then(user => {
+          if (!user) {
+            localStorage.removeItem('cb_access');
+            localStorage.removeItem('cb_refresh');
+            showAuthState('loggedout');
+            return;
+          }
+          const name = (user.first_name || user.phone || '');
+          if (user.role === 'customer') showAuthState('customer', name);
+          else showAuthState('staff', name);
+        })
+        .catch(() => showAuthState('loggedout'));
+    } else {
+      showAuthState('loggedout');
+    }
+
+    const b1 = document.getElementById('logout-btn');
+    const b2 = document.getElementById('logout-btn-staff');
+    if (b1) b1.addEventListener('click', logout);
+    if (b2) b2.addEventListener('click', logout);
+  })();
+  </script>
+</body>
+</html>

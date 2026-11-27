@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}Our Services — 10 Divisions{% endblock %}
+{% block content %}
+
+<section class="cb-hero" style="padding:3rem 0">
+  <div class="container text-center">
+    <div class="cb-badge cb-badge-primary mb-3">Service Catalog</div>
+    <h1>10 divisions, every claim covered</h1>
+    <p class="lead">ClaimBridge organises recovery services into 10 specialised divisions. Each with dedicated workflows, calculators, and government integrations.</p>
+  </div>
+</section>
+
+<section class="cb-section">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'services:labour' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon"><i class="bi bi-person-badge-fill"></i></div>
+            <div class="cb-badge cb-badge-primary mb-2">01</div>
+            <h5 class="card-title">Employment Claims &amp; Labour Recovery</h5>
+            <p class="card-text small">Salary recovery, wrongful termination, gratuity, PF/ESI disputes, maternity benefits.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'services:bank-lien' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon accent"><i class="bi bi-bank2"></i></div>
+            <div class="cb-badge cb-badge-warning mb-2">02 · Flagship</div>
+            <h5 class="card-title">Bank Lien &amp; Account Freeze Resolution</h5>
+            <p class="card-text small">Cybercrime-related lien, full debit freeze, MHA SOP grievance redressal.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'banking-complaints' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon info"><i class="bi bi-credit-card-2-front-fill"></i></div>
+            <div class="cb-badge cb-badge-info mb-2">03</div>
+            <h5 class="card-title">Banking &amp; Financial Grievance Resolution</h5>
+            <p class="card-text small">Failed transactions, unauthorised debits, Banking Ombudsman.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'consumer-claims-page' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon warning"><i class="bi bi-bag-check-fill"></i></div>
+            <div class="cb-badge cb-badge-warning mb-2">04</div>
+            <h5 class="card-title">Consumer Complaint &amp; Refund Recovery</h5>
+            <p class="card-text small">E-commerce refunds, defective products, Consumer Commission.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'insurance-claims-page' %}" class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon success"><i class="bi bi-shield-check"></i></div>
+            <div class="cb-badge cb-badge-success mb-2">05</div>
+            <h5 class="card-title">Insurance Claims &amp; Recovery</h5>
+            <p class="card-text small">Health, motor, life insurance disputes, IRDAI Bima Bharosa.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <div class="cb-badge cb-badge-danger mb-2">06</div>
+            <h5 class="card-title">Loan &amp; Recovery Agent Harassment</h5>
+            <p class="card-text small">Unfair recovery practices, RBI harassment complaints.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon warning"><i class="bi bi-hourglass-split"></i></div>
+            <div class="cb-badge cb-badge-warning mb-2">07</div>
+            <h5 class="card-title">Pension, Retirement &amp; Employee Benefits</h5>
+            <p class="card-text small">Pension delays, PF withdrawal/transfer, gratuity settlement.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon success"><i class="bi bi-building"></i></div>
+            <div class="cb-badge cb-badge-success mb-2">08</div>
+            <h5 class="card-title">Property &amp; Real Estate Claims</h5>
+            <p class="card-text small">Builder refunds, RERA, delayed possession, rental deposits.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon info"><i class="bi bi-shield-lock-fill"></i></div>
+            <div class="cb-badge cb-badge-info mb-2">09</div>
+            <h5 class="card-title">Digital Payment &amp; Online Fraud Assistance</h5>
+            <p class="card-text small">UPI fraud, online banking fraud, NCRP complaint assistance.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card cb-feature-card">
+          <div class="card-body">
+            <div class="cb-feature-icon"><i class="bi bi-three-dots"></i></div>
+            <div class="cb-badge cb-badge-primary mb-2">10</div>
+            <h5 class="card-title">Other Claims &amp; Grievance Assistance</h5>
+            <p class="card-text small">Government benefits, utility billing, hospital billing, transport.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cb-section bg-soft text-center">
+  <div class="container">
+    <h3 class="cb-section-title">Not sure which division fits your case?</h3>
+    <p class="cb-section-subtitle">Submit anyway — our team will route it correctly.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'submit-case' %}"><i class="bi bi-send me-2"></i>Submit Your Case</a>
+  </div>
+</section>
+
+{% endblock %}

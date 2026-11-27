@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Submit Your Case{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 700px">
+  <h1>Submit Your Case</h1>
+  <p class="lead">Tell us what happened. We'll review and get back within 1 business day.</p>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <a href="{% url 'accounts:login' %}" class="card text-decoration-none text-dark h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-person-badge fs-1 text-primary"></i>
+          <h6 class="mt-2">Existing Customer</h6>
+          <p class="small">Login with OTP to submit your case from the dashboard.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a href="{% url 'accounts:login' %}" class="card text-decoration-none text-dark h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-phone fs-1 text-primary"></i>
+          <h6 class="mt-2">New Customer</h6>
+          <p class="small">Register with your mobile number via OTP — takes 2 minutes.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a href="{% url 'support:contact' %}" class="card text-decoration-none text-dark h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-headset fs-1 text-primary"></i>
+          <h6 class="mt-2">Talk to Us First</h6>
+          <p class="small">Request a callback if you're not sure how to proceed.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h5 class="mb-0">What to Expect</h5></div>
+    <div class="card-body">
+      <ol>
+        <li><strong>Submit:</strong> Tell us your problem in your own words.</li>
+        <li><strong>OTP verify:</strong> We verify your identity via SMS.</li>
+        <li><strong>Case assessment:</strong> A case manager reviews within 1 business day.</li>
+        <li><strong>Service agreement:</strong> Transparent fees; you authorise before any work begins.</li>
+        <li><strong>Document collection:</strong> Upload KYC + case documents securely.</li>
+        <li><strong>Case preparation + submission:</strong> We prepare representations; you approve before submission.</li>
+        <li><strong>Follow-up + recovery:</strong> We track every deadline; recovery verified before closure.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="alert alert-info mt-3">
+    <strong>No false promises.</strong> We commit to professional case-handling standards. We do not guarantee recovery — outcomes depend on external authorities, courts, and counter-parties.
+  </div>
+</div>
+{% endblock %}

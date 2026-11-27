@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}My Cases{% endblock %}
+{% block content %}
+
+<div class="cb-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="mb-1">My Cases</h2>
+        <p class="text-muted mb-0">All your submitted cases in one place.</p>
+      </div>
+      <a class="btn btn-primary" href="/portal/cases/new/">
+        <i class="bi bi-plus-lg me-1"></i>New Case
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-0">
+        <table class="table table-hover" id="cases">
+          <thead>
+            <tr>
+              <th>Case ID</th>
+              <th>Title</th>
+              <th>Status</th>
+              <th>Amount</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="5" class="text-center py-4 text-muted">
+              <span class="spinner-border spinner-border-sm me-2"></span>Loading...
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const token = localStorage.getItem('cb_access');
+const statusBadge = (status) => {
+  const map = {
+    'new_enquiry': 'cb-badge-info',
+    'customer_verification': 'cb-badge-info',
+    'case_investigation': 'cb-badge-info',
+    'eligibility_assessment': 'cb-badge-info',
+    'service_agreement': 'cb-badge-warning',
+    'documents_collected': 'cb-badge-warning',
+    'case_preparation': 'cb-badge-warning',
+    'complaint_submitted': 'cb-badge-primary',
+    'authority_response_pending': 'cb-badge-primary',
+    'follow_up': 'cb-badge-warning',
+    'settled': 'cb-badge-success',
+    'recovered': 'cb-badge-success',
+    'rejected': 'cb-badge-danger',
+    'withdrawn': 'cb-badge-danger',
+    'closed': 'cb-badge-success',
+  };
+  return `<span class="cb-badge ${map[status] || 'cb-badge-info'}">${status.replace(/_/g, ' ')}</span>`;
+};
+
+fetch('/api/cases/', {headers: {'Authorization': 'Bearer ' + token}})
+  .then(r => r.json())
+  .then(d => {
+    const body = document.querySelector('#cases tbody');
+    const cases = d.results || d || [];
+    if (cases.length === 0) {
+      body.innerHTML = `
+        <tr><td colspan="5">
+          <div class="cb-empty-state">
+            <div class="cb-empty-state-icon"><i class="bi bi-inbox"></i></div>
+            <h6>No cases yet</h6>
+            <p class="small mb-3">Submit your first case and our team will start working on it.</p>
+            <a class="btn btn-primary btn-sm" href="/portal/cases/new/"><i class="bi bi-plus-lg me-1"></i>Submit Case</a>
+          </div>
+        </td></tr>`;
+      return;
+    }
+    body.innerHTML = cases.map(c => `
+      <tr style="cursor:pointer" onclick="window.location.href='/portal/cases/${c.id}/'">
+        <td><span class="font-mono small">${c.case_id}</span></td>
+        <td>${c.title}</td>
+        <td>${statusBadge(c.status)}</td>
+        <td><strong>₹${Number(c.claimed_amount).toLocaleString('en-IN')}</strong></td>
+        <td class="text-muted small">${new Date(c.updated_at).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})}</td>
+      </tr>`).join('');
+  });
+</script>
+{% endblock %}

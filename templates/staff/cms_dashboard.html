@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Staff CMS{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between mb-4">
+    <h2>ClaimBridge Staff CMS</h2>
+    <div>
+      <a class="btn btn-outline-primary" href="{% url 'cases_cms:case-list' %}">All Cases</a>
+      <a class="btn btn-outline-primary" href="{% url 'cases_cms:escalations' %}">Escalations</a>
+      <a class="btn btn-outline-primary" href="{% url 'analytics_cms:dashboard' %}">Analytics</a>
+      <a class="btn btn-outline-primary" href="{% url 'billing_cms:list' %}">Billing</a>
+      <a class="btn btn-outline-primary" href="{% url 'audit_cms:list' %}">Audit</a>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2" id="total">—</div><div class="small">Total Cases</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2 text-warning" id="open">—</div><div class="small">Open</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2 text-danger" id="esc">—</div><div class="small">Escalated</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="h2 text-success" id="rev">—</div><div class="small">Revenue (₹)</div></div></div></div>
+  </div>
+  <div class="row mt-4">
+    <div class="col-md-8">
+      <div class="card"><div class="card-header">Recent Cases</div><div class="card-body p-0"><table class="table mb-0" id="recent"><thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Status</th><th>Amount</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card"><div class="card-header">Service Breakdown</div><div class="card-body" id="breakdown"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+const token = localStorage.getItem('cb_access');
+const headers = {'Authorization': 'Bearer ' + token};
+fetch('/api/analytics/dashboard', {headers}).then(r => r.json()).then(d => {
+  document.getElementById('total').textContent = d.total_cases || 0;
+  document.getElementById('open').textContent = d.open_cases || 0;
+  document.getElementById('esc').textContent = d.escalated_cases || 0;
+  document.getElementById('rev').textContent = Number(d.service_revenue || 0).toLocaleString('en-IN');
+  if (d.service_breakdown) {
+    document.getElementById('breakdown').innerHTML = d.service_breakdown.map(s => `<div>${s.service_category__name || 'Unknown'}: ${s.count}</div>`).join('');
+  }
+});
+fetch('/api/cases/?page_size=10', {headers}).then(r => r.json()).then(d => {
+  const body = document.querySelector('#recent tbody');
+  (d.results || d || []).forEach(c => {
+    body.innerHTML += `<tr><td>${c.case_id}</td><td>${c.customer_name}</td><td>${c.service_category_name}</td><td>${c.status}</td><td>₹${c.claimed_amount}</td></tr>`;
+  });
+});
+</script>
+{% endblock %}

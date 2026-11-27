@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "ClaimBridge",
+    "slug": "claimbridge-customer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1F4E79"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.claimbridge.customer",
+      "infoPlist": {
+        "NSCameraUsageDescription": "ClaimBridge needs camera access to scan and upload documents for your case.",
+        "NSPhotoLibraryUsageDescription": "ClaimBridge needs photo library access to upload documents for your case.",
+        "NSMicrophoneUsageDescription": "ClaimBridge uses microphone for voice complaint recording."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1F4E79"
+      },
+      "package": "in.claimbridge.customer",
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE", "RECORD_AUDIO", "VIBRATE"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-document-picker",
+      "expo-camera",
+      "expo-secure-store",
+      "expo-localization"
+    ],
+    "extra": {
+      "apiBaseUrl": "https://claimbridge.in/api",
+      "tenantSlug": "claimbridge-hq",
+      "eas": {
+        "projectId": ""
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": ""
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Knowledge Centre{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1>Knowledge Centre</h1>
+  <p class="lead">Understand your rights, the laws that protect you, and the procedures to file grievances.</p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Labour Rights</h6><ul class="small"><li>Minimum Wages Act 1948</li><li>Payment of Wages Act 1936</li><li>Payment of Gratuity Act 1972</li><li>Factories Act 1948</li><li>Industrial Disputes Act 1947</li></ul></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Banking</h6><ul class="small"><li>RBI Banking Ombudsman Scheme</li><li>Limitation Act for disputed transactions</li><li>MHA SOP for Bank Lien (2 Jan 2026)</li></ul></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Consumer</h6><ul class="small"><li>Consumer Protection Act 2019</li><li>Consumer Commission jurisdiction</li><li>E-commerce refund rules</li></ul></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Insurance</h6><ul class="small"><li>IRDAI claim regulations</li><li>Bima Bharosa portal</li><li>Insurance Ombudsman scope</li></ul></div></div></div>
+  </div>
+  <h4 class="mt-4">Frequently Asked Questions</h4>
+  <p>See our <a href="{% url 'support:faqs' %}">FAQs page</a> for common questions about ClaimBridge services.</p>
+  <div class="alert alert-warning">
+    <strong>Disclaimer:</strong> Knowledge articles are for general awareness only. They are not legal advice. For case-specific guidance, please submit your case and our team will review.
+  </div>
+</div>
+{% endblock %}

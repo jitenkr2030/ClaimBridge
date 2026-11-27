@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}New Case{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2>New Case (Staff)</h2>
+  <p>Use this form to create a case on behalf of a customer (e.g. walk-in or call).</p>
+  <form id="form">
+    <div class="row g-3">
+      <div class="col-md-6"><label>Customer</label><input class="form-control" name="customer" placeholder="Customer ID" required></div>
+      <div class="col-md-6"><label>Service Category</label><select class="form-select" name="service_category" id="cat" required></select></div>
+      <div class="col-12"><label>Title</label><input class="form-control" name="title" required></div>
+      <div class="col-12"><label>Description</label><textarea class="form-control" name="description" rows="4"></textarea></div>
+      <div class="col-md-4"><label>Claimed Amount</label><input class="form-control" type="number" name="claimed_amount"></div>
+      <div class="col-md-4"><label>Institution</label><input class="form-control" name="institution"></div>
+      <div class="col-md-4"><label>Priority</label><select class="form-select" name="priority"><option>normal</option><option>low</option><option>high</option><option>urgent</option></select></div>
+    </div>
+    <button class="btn btn-primary mt-3">Create Case</button>
+  </form>
+</div>
+<script>
+const token = localStorage.getItem('cb_access');
+fetch('/api/services/categories/', {headers: {'Authorization': 'Bearer ' + token}})
+  .then(r => r.json()).then(d => {
+    const sel = document.getElementById('cat');
+    (d.results || d).forEach(c => sel.add(new Option(c.name, c.id)));
+  });
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  data.claimed_amount = parseFloat(data.claimed_amount) || 0;
+  const r = await fetch('/api/cases/', {
+    method: 'POST',
+    headers: {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+  const d = await r.json();
+  if (r.ok) window.location.href = '/cms/cases/' + d.id + '/';
+  else alert(JSON.stringify(d));
+});
+</script>
+{% endblock %}
